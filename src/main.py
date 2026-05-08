@@ -13,6 +13,9 @@ from src.shared.cache import cache
 # Import models to register them with SQLAlchemy Base metadata
 from src.shared import models  # noqa: F401
 from src.api.v1.health import router as health_router
+from src.api.v1.contacts import router as contacts_router
+from src.api.v1.campaigns import router as campaigns_router
+from src.api.v1.email_logs import router as email_logs_router
 
 # Configure logging
 log = get_logger(__name__)
@@ -69,6 +72,9 @@ app.add_middleware(
 
 # Register routers
 app.include_router(health_router)
+app.include_router(contacts_router, prefix="/api/v1")
+app.include_router(campaigns_router, prefix="/api/v1")
+app.include_router(email_logs_router, prefix="/api/v1")
 
 # Root endpoint
 @app.get("/")
